@@ -1032,9 +1032,51 @@ footer {
     }
 }
 
+.menu-toggle {
+    font-size: 1.75rem;
+    color: var(--text-primary);
+    background: transparent;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.d-none-mobile {
+    display: flex;
+}
+
 @media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+    
+    .d-none-mobile {
+        display: none;
+    }
+
     .nav-links {
-        display: none; /* Hide for mobile for now, or add hamburger menu later */
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-surface-elevated);
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.5rem 2rem;
+        gap: 1.5rem;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        z-index: -1;
+    }
+
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        z-index: 99;
     }
     
     .hero {

@@ -126,6 +126,11 @@ const cartCount = document.getElementById('cart-count');
 const cartItemsContainer = document.getElementById('cart-items-container');
 const cartTotalPrice = document.getElementById('cart-total-price');
 
+// Mobile Menu DOM
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const navLinksContainer = document.querySelector('.nav-links');
+const navLinks = document.querySelectorAll('.nav-links a');
+
 // Modal DOM
 const modalOverlay = document.getElementById('product-modal');
 const closeModalBtn = document.getElementById('close-modal-btn');
@@ -379,6 +384,38 @@ function setupEventListeners() {
         if (e.target === modalOverlay) {
             closeModal();
         }
+    });
+
+    // Mobile Menu
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinksContainer.classList.toggle('active');
+        });
+    }
+
+    // Nav Links - scrolling and filtering
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            
+            // Close mobile menu on click
+            navLinksContainer.classList.remove('active');
+
+            // Handle product categories to auto-filter and scroll
+            if (['#laptops', '#componentes', '#accesorios'].includes(href)) {
+                e.preventDefault();
+                const category = href.replace('#', '');
+                
+                // Scroll to products
+                document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+                
+                // Trigger filter
+                const filterBtn = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+                if (filterBtn) {
+                    filterBtn.click();
+                }
+            }
+        });
     });
 }
 
