@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Universe</title>
+    <meta name="description" content="Tu tienda de tecnología confiable. Encuentra laptops, componentes y accesorios de última generación.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"><ion-icon name="planet-outline"></ion-icon></span>
+                Tech Universe
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#laptops">Laptops</a>
+                <a href="#componentes">Componentes</a>
+                <a href="#accesorios">Accesorios</a>
+                <a href="#ofertas" class="highlight">Ofertas</a>
+                <a href="#soporte">Soporte</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" aria-label="Buscar"><ion-icon name="search-outline"></ion-icon></button>
+                <button class="icon-btn" aria-label="Usuario"><ion-icon name="person-outline"></ion-icon></button>
+                <button class="cart-btn" id="open-cart-btn" aria-label="Carrito">
+                    <ion-icon name="cart-outline"></ion-icon>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Overlay & Panel -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button class="close-btn" id="close-cart-btn"><ion-icon name="close-outline"></ion-icon></button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Items will be injected here via JS -->
+            <div class="empty-cart-msg">Tu carrito está vacío</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceder al pago</button>
+            <div class="payment-methods">
+                <ion-icon name="card-outline"></ion-icon>
+                <ion-icon name="logo-paypal"></ion-icon>
+                <ion-icon name="logo-bitcoin"></ion-icon>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge">Nueva Generación</span>
+                <h1>El Universo de la <span class="text-gradient">Tecnología</span> a tu alcance</h1>
+                <p>Descubre el poder de las últimas laptops, componentes de alto rendimiento y accesorios que potencian tu productividad.</p>
+                <div class="hero-actions">
+                    <a href="#productos" class="btn btn-primary">Compra ahora <ion-icon name="arrow-forward-outline"></ion-icon></a>
+                    <a href="#ofertas" class="btn btn-secondary">Ver Ofertas</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="glow-orb"></div>
+                <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&q=80&w=800" alt="Laptop Premium" class="hero-image">
+            </div>
+        </section>
+
+        <!-- Promotions Section -->
+        <section id="ofertas" class="promotions">
+            <div class="promo-card promo-1">
+                <div class="promo-info">
+                    <h3>Zona Gamer</h3>
+                    <p>Hasta 30% de descuento en periféricos ROG.</p>
+                    <a href="#" class="btn btn-sm">Explorar</a>
+                </div>
+                <!-- Abstract tech pattern background via CSS -->
+            </div>
+            <div class="promo-card promo-2">
+                <div class="promo-info">
+                    <h3>Actualiza tu PC</h3>
+                    <p>Nuevos procesadores y tarjetas gráficas en stock.</p>
+                    <a href="#" class="btn btn-sm">Ver Componentes</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section id="productos" class="product-section">
+            <div class="section-header">
+                <h2>Productos Destacados</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="laptops">Laptops</button>
+                    <button class="filter-btn" data-filter="componentes">Componentes</button>
+                    <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be injected here via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Product Details Modal -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content">
+            <button class="close-btn modal-close" id="close-modal-btn"><ion-icon name="close-outline"></ion-icon></button>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon"><ion-icon name="planet-outline"></ion-icon></span>
+                    Tech Universe
+                </a>
+                <p>Equipando tu futuro con la mejor tecnología. Calidad, velocidad y soporte excepcional.</p>
+                <div class="social-links">
+                    <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-youtube"></ion-icon></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Categorías</h3>
+                <ul>
+                    <li><a href="#laptops">Laptops</a></li>
+                    <li><a href="#componentes">Componentes PC</a></li>
+                    <li><a href="#accesorios">Accesorios</a></li>
+                    <li><a href="#ofertas">Ofertas Especiales</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Políticas</h3>
+                <ul>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Política de Devoluciones</a></li>
+                    <li><a href="#">Envíos y Entregas</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><ion-icon name="location-outline"></ion-icon> Av. Tecnológica 101, Ciudad Futura</li>
+                    <li><ion-icon name="call-outline"></ion-icon> +1 (800) 123-4567</li>
+                    <li><ion-icon name="mail-outline"></ion-icon> soporte@techuniverse.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Tech Universe. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
